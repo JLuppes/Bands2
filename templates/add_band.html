@@ -6,6 +6,11 @@
     <label>Name:</label><input type="text" name="bandname"><br>
     <label>Formed Year:</label><input type="number" name="formedyear"><br>
     <label>Home Location:</label><input type="text" name="homelocation"><br>
+
+    <label>Genres:</label><br>
+    {% for genre in genres %}
+        <input type="checkbox" name="genres" value="{{ genre.GenreID }}"> {{ genre.GenreName }}<br>
+    {% endfor %}
     <button type="submit">Save</button>
 </form>
 {% endblock %}

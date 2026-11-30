@@ -18,12 +18,26 @@
 
             <h4>Albums</h4>
             <ul>
-                {% for album in band.albums %}
-                <li>{{ album.AlbumTitle }} ({{ album.ReleaseYear }})</li>
+                {% for band_album in band.albums %}
+                    <li>
+                        {{ band_album.album.AlbumTitle }} ({{ band_album.album.ReleaseYear }})
+                        -Bands:
+                        {% for ba in band_album.album.bands%}
+                            {{ ba.band.BandName}}{% if not loop.last %}, {% endif%}
+                        {% endfor %}
+                    </li>
                 {% endfor %}
+            
             </ul>
             </p>
+
+            <h4>Genre</h4></4>
+            <ul>
+                {% for genre in band.genres %}
+                <li>{{ genre.GenreName }} ({{genre.class}})</li>
+                {% endfor %}
+            </ul>
         </div>
     </div>
-</section>
+</section> 
 {% endblock %}
